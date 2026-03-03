@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bata Dark | Secure Terminal</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d32f2f; /* Bata Red */
+            --bg-dark: #020617;
+            --card-dark: #0f172a;
+        }
+
+        /* 1. LOCK VIEWPORT & PREVENT SCROLL */
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            margin: 0;
+            background-color: var(--bg-dark);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            /* Dark radial glow */
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(211, 47, 47, 0.08) 0%, transparent 60%);
+        }
+
+        /* 2. THE BEAST SHELL - DARK BATA */
+        .beast-card {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Red Corner Accent */
+        .beast-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary);
+            clip-path: polygon(0 0, 15% 0, 0 15%);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* 3. SLIDER ENGINE */
+        .form-slider {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .form-section {
+            width: 50%;
+            padding: 2.5rem 2rem;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .slide-active {
+            transform: translateX(-50%);
+        }
+
+        /* 4. DARK INPUTS */
+        .beast-input {
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .beast-input:focus {
+            border-color: var(--primary);
+            background: rgba(211, 47, 47, 0.05);
+            box-shadow: 0 0 15px rgba(211, 47, 47, 0.15);
+            outline: none;
+        }
+
+        .beast-input::placeholder {
+            color: #475569;
+        }
+
+        /* 5. RESPONSIVE SCALE */
+        @media (max-width: 480px) {
+            .form-section { padding: 1.5rem; }
+            h1 { font-size: 1.75rem !important; }
+            .beast-card { max-height: 95vh; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-red-900/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-slate-900/40 rounded-full blur-[120px]"></div>
+    </div>
+
+    <main class="beast-card z-10">
+        <div class="absolute top-6 right-8 z-30">
+            <span class="text-xl font-black italic tracking-tighter uppercase text-red-600">Bata<span class="text-white/20 font-light">.</span></span>
+        </div>
+
+        <div id="master-slider" class="form-slider">
+
+            <div class="form-section">
+                <header class="mb-8">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="h-1 w-8 bg-red-600"></div>
+                        <span class="text-[10px] tracking-[.3em] text-red-500 font-bold uppercase">Heritage_Series</span>
+                    </div>
+                    <h1 class="text-3xl font-black text-white uppercase italic">Create<br>Account</h1>
+                </header>
+
+                <div class="space-y-4">
+                    <input type="email" id="signup-email" class="beast-input w-full px-4 py-4 rounded-xl text-sm"
+                        placeholder="EMAIL_ADDRESS">
+                    <input type="password" id="signup-password"
+                        class="beast-input w-full px-4 py-4 rounded-xl text-sm" placeholder="SECRET_KEY">
+
+                    <div class="flex gap-2">
+                        <button id="google-signup"
+                            class="beast-input w-16 h-16 flex items-center justify-center rounded-xl hover:bg-white/5 transition-all">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.908 3.152-1.928 4.176-1.02 1.024-2.6 2.12-5.912 2.12-5.388 0-9.712-4.324-9.712-9.712s4.324-9.712 9.712-9.712c2.928 0 5.12 1.136 6.712 2.624l2.308-2.308C19.21 1.144 16.38 0 12.48 0 5.868 0 0 5.868 0 12.48s5.868 12.48 12.48 12.48c3.756 0 6.592-1.212 8.844-3.528 2.32-2.32 3.052-5.512 3.052-8.128 0-.792-.068-1.548-.192-2.308h-11.7z" />
+                            </svg>
+                        </button>
+                        <button id="signup-btn"
+                            class="flex-1 bg-red-600 hover:bg-red-500 text-white font-bold uppercase tracking-widest rounded-xl transition-all active:scale-95 shadow-lg shadow-red-900/20">
+                            Initialize
+                        </button>
+                    </div>
+                </div>
+
+                <footer class="mt-10 flex justify-center">
+                    <button id="signin-toggle"
+                        class="text-[10px] text-slate-500 hover:text-red-500 font-bold uppercase transition-colors tracking-widest">
+                        Already Registered? <span class="text-white underline underline-offset-4 ml-1">Login</span>
+                    </button>
+                </footer>
+            </div>
+
+            <div class="form-section">
+                <header class="mb-8">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="h-1 w-8 bg-white/20"></div>
+                        <span class="text-[10px] tracking-[.3em] text-slate-400 font-bold uppercase">Identity_Check</span>
+                    </div>
+                    <h1 class="text-3xl font-black text-white uppercase italic">Authorize<br>Access</h1>
+                </header>
+
+                <div class="space-y-4">
+                    <input type="email" id="signin-email"
+                        class="beast-input w-full px-4 py-4 rounded-xl text-sm"
+                        placeholder="USER_EMAIL">
+                    <input type="password" id="signin-password"
+                        class="beast-input w-full px-4 py-4 rounded-xl text-sm"
+                        placeholder="ACCESS_KEY">
+
+                    <button id="signin-btn"
+                        class="w-full py-4 bg-white text-black hover:bg-red-600 hover:text-white font-bold uppercase tracking-widest rounded-xl transition-all active:scale-95 shadow-xl">
+                        Verify Identity
+                    </button>
+                </div>
+
+                <footer class="mt-10 flex flex-col items-center gap-4">
+                    <button id="signup-toggle"
+                        class="text-[10px] text-slate-500 hover:text-red-500 font-bold uppercase transition-colors tracking-widest">
+                        New Member? <span class="text-white underline underline-offset-4 ml-1">Create Access</span>
+                    </button>
+                    <button id="email-link"
+                        class="text-[10px] text-slate-600 hover:text-white font-bold uppercase tracking-[.3em] transition-all">
+                        Sign In With Email Link
+                    </button>
+                </footer>
+            </div>  
+        </div>
+    </main>
+
+    <script>
+        const slider = document.getElementById('master-slider');
+        const toSignIn = document.getElementById('signin-toggle');
+        const toSignUp = document.getElementById('signup-toggle');
+
+        toSignIn.addEventListener('click', () => {
+            slider.classList.add('slide-active');
+            // Toggle primary color to white for the login theme
+            document.documentElement.style.setProperty('--primary', '#ffffff');
+        });
+
+        toSignUp.addEventListener('click', () => {
+            slider.classList.remove('slide-active');
+            document.documentElement.style.setProperty('--primary', '#d32f2f');
+        });
+
+        // Event listeners for Firebase integration
+        document.getElementById('signup-btn').addEventListener('click', () => handleAuth('signup'));
+        document.getElementById('signin-btn').addEventListener('click', () => handleAuth('signin'));
+
+        function handleAuth(type) {
+            console.log(`Bata Dark Protocol: ${type} sequence engaged.`);
+        }
+    </script>
+    <script type="module" src="./app.js"></script>
+</body>
+
+</html>
